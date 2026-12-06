@@ -2,7 +2,7 @@
 # Performance-first shell framework with sub-10ms startup
 # Following Toyota Way principles for fast feedback loops
 
-.PHONY: all build test test-fast coverage coverage-quick coverage-full coverage-ci coverage-open coverage-clean bench lint fmt clean help check quick-check hook-install integration
+.PHONY: all build test test-fast coverage coverage-quick coverage-full coverage-ci coverage-open coverage-clean bench lint lint-no-nightly-binary fmt clean help check quick-check hook-install integration
 
 # Default target
 all: fmt lint test
@@ -70,8 +70,12 @@ bench-startup: ## Run startup benchmark only
 	cargo bench --bench startup
 
 # Quality
-lint: ## Run clippy lints
+lint: lint-no-nightly-binary ## Run clippy lints
 	cargo clippy --all-targets --all-features
+
+lint-no-nightly-binary: ## Verify no stale nightly binary release publishing (R297)
+	@bash scripts/lint-no-nightly-binary.sh --self-test
+	@bash scripts/lint-no-nightly-binary.sh
 
 fmt: ## Format code
 	cargo fmt
