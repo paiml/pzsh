@@ -129,18 +129,9 @@ pzsh provides drop-in replacements for common oh-my-zsh features:
 └──────────────────────────────────────────────────────────┘
 ```
 
-### ML-Powered Completions
+### Completions
 
-Optional integration with [aprender-shell](https://crates.io/crates/aprender-shell) for intelligent command predictions:
-
-```bash
-# Load your trained model
-pzsh completion --model ~/.local/share/pzsh/model.apr
-
-# Predictions trained on your command history
-$ git c<TAB>
-  commit (0.85)   checkout (0.72)   clone (0.45)
-```
+The library's completer (`pzsh::completion`) suggests commands from built-in heuristics. It loads no trained model.
 
 ## Usage
 
@@ -278,7 +269,6 @@ cargo run --example parser
 
 ## 🔗 Built With
 
-- [aprender-shell](https://crates.io/crates/aprender-shell) v0.3 - ML completions
 - [trueno](https://crates.io/crates/trueno) v0.15 - SIMD acceleration
 
 ## 📚 Toyota Way

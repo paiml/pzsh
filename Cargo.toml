@@ -16,7 +16,7 @@ readme = "README.md"
 clap = { version = "4", features = ["derive"] }
 
 # Performance
-lru = "0.16"
+lru = "0.18"
 ahash = { version = "0.8", features = ["serde"] }
 
 # Serialization
@@ -36,14 +36,13 @@ hostname = "0.4"
 
 # Optional ML completions
 aprender = { version = "0.27.5", optional = true }
-aprender-shell = { version = "0.3", optional = true }
 
 # Optional SIMD acceleration
 trueno = { version = "0.16.5", optional = true }
 
 [features]
 default = []
-ml = ["aprender", "aprender-shell"]
+ml = ["aprender"]
 simd = ["trueno"]
 full = ["ml", "simd"]
 
